@@ -5,7 +5,8 @@ import { validate } from "../middlewares/validate.js"
 import {
   NewUser,
   GetUsers,
-  GetOneUser
+  GetOneUser,
+  DeleteUser
 } from "../controllers/user.controller.js"
 
 import {
@@ -30,7 +31,7 @@ routes.post(
 
 routes.get("/users", GetUsers)
 routes.get("/users/:id", GetOneUser)
-
+routes.delete("/users/:id", DeleteUser)
 // TASKS
 routes.post(
   "/tasks",

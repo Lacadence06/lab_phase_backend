@@ -27,3 +27,11 @@ export const GetOneUser = async (req, res) => {
     res.status(500).json({ message: error.message })
   }
 }
+export const DeleteUser = async (req, res) => {
+  try {
+    await User.findByIdAndDelete(req.params.id)
+    res.status(200).json({ message: "User deleted" })
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+}
