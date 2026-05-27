@@ -28,11 +28,11 @@ const userSchema = new mongoose.Schema(
 )
 
 // Hash automatique du mot de passe avant sauvegarde
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next()
+// Mongoose 9: les hooks pre ne reçoivent plus `next`, on utilise async function sans paramètre.
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return
   const salt = await bcrypt.genSalt(10)
   this.password = await bcrypt.hash(this.password, salt)
-  next()
 })
 
 // Méthode pour comparer un mot de passe

@@ -48,10 +48,10 @@ taskSchema.set("toJSON", { virtuals: true })
 taskSchema.set("toObject", { virtuals: true })
 
 // Synchronisation automatique createdBy <-> userId (rétrocompatibilité)
-taskSchema.pre("save", function (next) {
+// Mongoose 9: pas de paramètre `next`.
+taskSchema.pre("save", function () {
   if (this.createdBy && !this.userId) this.userId = this.createdBy
   if (this.userId && !this.createdBy) this.createdBy = this.userId
-  next()
 })
 
 export default mongoose.model("Task", taskSchema)
