@@ -1,10 +1,22 @@
 import Task from "../models/Task.js"
 import mongoose from "mongoose"
 
-// Helper : vérifie qu'un user est le propriétaire d'une tâche
+// Helper : vérifie qu'un user est le propriétaire d'une tâche.
+// On gère le cas où createdBy/userId est soit un ObjectId, soit un document populé.
+const extractId = (ref) => {
+  if (!ref) return null
+  if (typeof ref === "string") return ref
+  // Document Mongoose populé OU objet brut { _id, ... }
+  if (ref._id) return ref._id.toString()
+  // ObjectId Mongoose direct
+  if (typeof ref.toString === "function") return ref.toString()
+  return null
+}
+
 const isOwner = (task, userId) => {
-  const ownerId = task.createdBy || task.userId
-  return ownerId && ownerId.toString() === userId.toString()
+  const ownerId = extractId(task.createdBy) || extractId(task.userId)
+  if (!ownerId || !userId) return false
+  return ownerId === userId.toString()
 }
 
 // =========================================================
